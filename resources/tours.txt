@@ -1,0 +1,8 @@
+Ruta del Kuchen;gastronomico;Frutillar;4;25000
+Navegacion Lago Llanquihue;lacustre;Llanquihue;3;35000
+Museo Colonial Aleman;cultural;Frutillar;2;12000
+Sabores de Puerto Varas;gastronomico;Puerto Varas;5;38000
+Saltos del Petrohue;personalizado;Ensenada;6;45000
+Paseo en Kayak Rio Maullin;lacustre;Llanquihue;3;28000
+Iglesias Patrimoniales;cultural;Puerto Octay;4;18000
+Cerveceria Artesanal del Sur;gastronomico;Llanquihue;3;22000
