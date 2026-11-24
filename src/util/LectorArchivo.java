@@ -15,14 +15,14 @@ public final class LectorArchivo {
     private LectorArchivo() {
     }
 
-    // Busca primero en disco y, si no existe, dentro del .jar.
+    // Lee desde disco. Solo al ejecutar el .jar usa la copia empaquetada si falta el archivo.
     public static ArrayList<String> leerLineas(Path ruta) throws IOException {
         if (Files.exists(ruta)) {
             return new ArrayList<>(Files.readAllLines(ruta, StandardCharsets.UTF_8));
         }
 
         String nombreArchivo = "/" + ruta.getFileName().toString();
-        InputStream recurso = LectorArchivo.class.getResourceAsStream(nombreArchivo);
+        InputStream recurso = ejecutandoDesdeJar() ? LectorArchivo.class.getResourceAsStream(nombreArchivo) : null;
         if (recurso == null) {
             throw new IOException("no se encontró el archivo " + ruta.toAbsolutePath());
         }
@@ -36,6 +36,10 @@ public final class LectorArchivo {
             }
         }
         return lineas;
+    }
+
+    private static boolean ejecutandoDesdeJar() {
+        return "jar".equals(LectorArchivo.class.getResource("LectorArchivo.class").getProtocol());
     }
 
     // Ignora líneas vacías y comentarios (#).
