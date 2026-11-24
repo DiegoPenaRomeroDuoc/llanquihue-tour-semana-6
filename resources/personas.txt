@@ -1,0 +1,13 @@
+# TIPO;rut;nombre;apellido;telefono;calle;numero;complemento;comuna;region;dato1;dato2
+# GUIA: dato1 = idiomas, dato2 = años de experiencia
+# PROVEEDOR: dato1 = empresa, dato2 = tipo de servicio
+GUIA;10.987.654-3;Marta;Alvarez;+56955556666;Calle Errazuriz;0521;Villa Los Lagos;Puerto Varas;Los Lagos;Español, Inglés;8
+GUIA;13.456.789-0;Tomas;Vidal;+56912340001;Av. Ernesto Ewert;120;;Llanquihue;Los Lagos;Español, Alemán;5
+GUIA;16.222.333-4;Paula;Oyarzun;+56912340002;Philippi;455;Depto 3;Frutillar;Los Lagos;Español, Inglés, Portugués;3
+GUIA;18.765.432-1;Ignacio;Barrientos;+56912340003;Los Colonos;S/N;Parcela 12;Ensenada;Los Lagos;Español;0
+PROVEEDOR;76.123.456-7;Carlos;Mansilla;+56922220001;Av. Vicente Perez Rosales;989;Oficina 2;Puerto Varas;Los Lagos;Transportes del Lago;Transporte
+PROVEEDOR;77.654.321-0;Andrea;Schwerter;+56922220002;Carlos Richter;77;;Frutillar;Los Lagos;Hostal Bahía Frutillar;Alojamiento
+PROVEEDOR;78.111.222-3;Rodrigo;Cárcamo;+56922220003;Matta;310;;Llanquihue;Los Lagos;Cocinería La Tranquera;Alimentación
+# Registros inválidos (prueba de validaciones)
+GUIA;13.456.789-0;Tomas;Vidal;+56912340001;Av. Ernesto Ewert;120;;Llanquihue;Los Lagos;Español;5
+GUIA;19.000.111-2;Luis;Vera;+56922222222;Baquedano;45;;Llanquihue;Los Lagos;Español;-3

@@ -1,39 +1,35 @@
 package model;
 
-// Representa un tour ofrecido por la agencia Llanquihue Tour.
-// Cada objeto Tour se crea a partir de una línea del archivo tours.txt
+import util.Validador;
+
 public class Tour {
 
-    // encapsulamiento // atributos privados
-    private String nombre;      // nombre del tour
+    private String nombre;
     private String tipo;        // gastronomico, lacustre, cultural o personalizado
-    private String comuna;      // comuna donde se realiza
-    private int duracionHoras;  // duración en horas
-    private int precio;         // precio por persona en pesos chilenos
+    private String comuna;
+    private int duracionHoras;
+    private int precio;         // por persona, en CLP
+    private Guia guia;
 
-    // Constructor: recibe los datos y los guarda usando los setters (así se validan)
-    public Tour(String nombre, String tipo, String comuna, int duracionHoras, int precio) {
+    public Tour(String nombre, String tipo, String comuna, int duracionHoras, int precio, Guia guia) {
         setNombre(nombre);
         setTipo(tipo);
         setComuna(comuna);
         setDuracionHoras(duracionHoras);
         setPrecio(precio);
+        setGuia(guia);
     }
-
-    // Getters y Setters
-    // Las validaciones se delegan a la clase Validador (sin repetir código)
 
     public String getNombre() {return nombre;}
 
     public void setNombre(String nombre) {
-        this.nombre = Validador.textoObligatorio(nombre, "nombre");
+        this.nombre = Validador.textoObligatorio(nombre, "nombre del tour");
     }
 
     public String getTipo() {return tipo;}
 
-    // el tipo se guarda en minúsculas para que el filtrado no dependa de mayúsculas
     public void setTipo(String tipo) {
-        this.tipo = Validador.textoObligatorio(tipo, "tipo").toLowerCase();
+        this.tipo = Validador.textoObligatorio(tipo, "tipo");
     }
 
     public String getComuna() {return comuna;}
@@ -54,14 +50,21 @@ public class Tour {
         this.precio = Validador.enteroPositivo(precio, "precio");
     }
 
-    // toString: muestra el tour en una línea legible
+    public Guia getGuia() {return guia;}
+
+    public void setGuia(Guia guia) {
+        Validador.objetoObligatorio(guia, "guía");
+        this.guia = guia;
+    }
+
     @Override
     public String toString() {
         return nombre + " | Tipo: " + tipo + " | Comuna: " + comuna
-                + " | Duración: " + duracionHoras + " h | Precio: " + formatearPrecio(precio);
+                + " | Duración: " + duracionHoras + " h | Precio: " + formatearPrecio(precio)
+                + " | Guía: " + guia.getNombreCompleto();
     }
 
-    // Da formato chileno al precio: 25000 -> $25.000 (la salida es lo que ve el usuario)
+    // 25000 -> $25.000
     public static String formatearPrecio(int monto) {
         return "$" + String.format("%,d", monto).replace(',', '.');
     }

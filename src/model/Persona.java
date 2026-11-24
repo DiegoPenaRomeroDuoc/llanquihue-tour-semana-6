@@ -1,17 +1,16 @@
 package model;
 
-//Clase base: guarda los datos comunes de cualquier persona de la agencia.
-//Cliente y guia heredan esta clase.
+import util.Validador;
+
+// Datos comunes de las personas vinculadas a la agencia.
 public class Persona {
 
-    //encapsulamiento// atributos privados
     private String rut;
     private String nombre;
     private String apellido;
     private String telefono;
     private Direccion direccion;
 
-    //Constructor recibe los datos y guarda usando los setters
     public Persona(String rut, String nombre, String apellido,
                    String telefono, Direccion direccion) {
         setRut(rut);
@@ -20,9 +19,6 @@ public class Persona {
         setTelefono(telefono);
         setDireccion(direccion);
     }
-
-    //Getters y Setters
-    //Las validaciones ahora se delegan a la clase Validador (principio DRY)
 
     public String getRut() {return rut;}
 
@@ -55,10 +51,13 @@ public class Persona {
         this.direccion = direccion;
     }
 
-    //toString: muestra cada dato en su propia línea
+    public String getNombreCompleto() {return nombre + " " + apellido;}
+
+    public String getRol() {return "Persona";}
+
     @Override
     public String toString() {
-        return "RUT: " + rut + "\nNombre: " + nombre + " " + apellido
+        return "RUT: " + rut + "\nNombre: " + getNombreCompleto()
                 + "\nTeléfono: " + telefono + "\nDirección: " + direccion;
     }
 }

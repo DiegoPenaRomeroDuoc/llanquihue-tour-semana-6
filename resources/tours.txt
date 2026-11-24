@@ -1,8 +1,9 @@
-Ruta del Kuchen;gastronomico;Frutillar;4;25000
-Navegacion Lago Llanquihue;lacustre;Llanquihue;3;35000
-Museo Colonial Aleman;cultural;Frutillar;2;12000
-Sabores de Puerto Varas;gastronomico;Puerto Varas;5;38000
-Saltos del Petrohue;personalizado;Ensenada;6;45000
-Paseo en Kayak Rio Maullin;lacustre;Llanquihue;3;28000
-Iglesias Patrimoniales;cultural;Puerto Octay;4;18000
-Cerveceria Artesanal del Sur;gastronomico;Llanquihue;3;22000
+# nombre;tipo;comuna;duracionHoras;precio;rutGuia
+Ruta del Kuchen;gastronomico;Frutillar;4;25000;16.222.333-4
+Navegacion Lago Llanquihue;lacustre;Llanquihue;3;35000;13.456.789-0
+Museo Colonial Aleman;cultural;Frutillar;2;12000;16.222.333-4
+Sabores de Puerto Varas;gastronomico;Puerto Varas;5;38000;10.987.654-3
+Saltos del Petrohue;personalizado;Ensenada;6;45000;18.765.432-1
+Paseo en Kayak Rio Maullin;lacustre;Llanquihue;3;28000;13.456.789-0
+Iglesias Patrimoniales;cultural;Puerto Octay;4;18000;10.987.654-3
+Cerveceria Artesanal del Sur;gastronomico;Llanquihue;3;22000;13.456.789-0
