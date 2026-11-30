@@ -5,10 +5,9 @@ import model.PaseoLacustre;
 import model.RutaGastronomica;
 import model.ServicioTuristico;
 
-// Crea las instancias de prueba de la jerarquía de servicios turísticos.
+// Servicios turísticos de ejemplo que se muestran desde el menú.
 public class GestorServicios {
 
-    // Devuelve dos servicios de cada subclase, referenciados como ServicioTuristico.
     public ServicioTuristico[] crearServiciosDePrueba() {
         return new ServicioTuristico[] {
                 new RutaGastronomica("Sabores de Frutillar", 4, 5),

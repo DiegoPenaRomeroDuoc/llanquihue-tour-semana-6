@@ -14,21 +14,17 @@ El sistema:
 - Permite buscar y filtrar desde un menú por consola: listar personas, guías y proveedores; buscar por RUT o por nombre; filtrar personas por comuna y tours por tipo, precio máximo o guía a cargo.
 - Incluye una versión ejecutable en `dist/LlanquihueTourApp.jar`.
 
-## Semana 6 — Jerarquía de servicios turísticos con herencia simple
+## Servicios turísticos (Semana 6)
 
-**Objetivo:** representar de forma jerárquica los tipos de servicios que ofrece la agencia (rutas gastronómicas, paseos lacustres y excursiones culturales). Los datos comunes (`nombre` y `duracionHoras`) se definen una sola vez en la superclase `ServicioTuristico`, y cada subclase agrega su propio atributo. Así, en el futuro se pueden agregar nuevos tipos de servicio sin repetir código.
+La agencia ofrece distintos tipos de servicios que comparten un nombre y una duración, pero cada uno tiene un dato propio. Para no repetir código, `ServicioTuristico` guarda lo común y cada tipo de servicio hereda de ella:
 
-**Clases creadas:**
+| Clase | Dato propio |
+|---|---|
+| `RutaGastronomica` | número de paradas |
+| `PaseoLacustre` | tipo de embarcación |
+| `ExcursionCultural` | lugar histórico |
 
-- `model/ServicioTuristico`: superclase con `nombre` y `duracionHoras`.
-- `model/RutaGastronomica`: subclase con `numeroDeParadas`.
-- `model/PaseoLacustre`: subclase con `tipoEmbarcacion`.
-- `model/ExcursionCultural`: subclase con `lugarHistorico`.
-- `data/GestorServicios`: método `crearServiciosDePrueba()` que crea dos objetos de cada subclase.
-
-Cada subclase usa `extends ServicioTuristico`, llama a `super(nombre, duracionHoras)` en su constructor y sobrescribe `toString()` con `@Override`, reutilizando `super.toString()`. Los setters validan los datos con `Validador`.
-
-**Cómo verlo funcionando:** ejecutar `ui/Main` (ver *Cómo ejecutar*) y elegir la opción **11. Ver tipos de servicios** del menú. Se muestran por consola los seis servicios usando su `toString()`.
+`GestorServicios` (paquete `data`) crea dos servicios de ejemplo de cada tipo. Para verlos, ejecutar `ui/Main` y elegir la opción **11** del menú.
 
 ## Paquetes y clases
 
@@ -54,7 +50,9 @@ LlanquihueTourApp/
 │   ├── service/
 │   │   └── AgenciaService.java
 │   └── ui/
-│       └── Main.java
+│       ├── Main.java
+│       ├── MenuConsola.java
+│       └── PantallaResultados.java
 ├── resources/
 │   ├── personas.txt
 │   └── tours.txt
@@ -69,7 +67,7 @@ LlanquihueTourApp/
 | | `Proveedor` | Hereda de `Persona`; agrega empresa y tipo de servicio. |
 | | `Direccion` | Dirección de una persona (complemento opcional). |
 | | `Tour` | Tour de la agencia; tiene un `Guia` a cargo. |
-| | `ServicioTuristico` | Superclase de los servicios turísticos: nombre y duración en horas. |
+| | `ServicioTuristico` | Nombre y duración de un servicio turístico. |
 | | `RutaGastronomica` | Hereda de `ServicioTuristico`; agrega número de paradas. |
 | | `PaseoLacustre` | Hereda de `ServicioTuristico`; agrega tipo de embarcación. |
 | | `ExcursionCultural` | Hereda de `ServicioTuristico`; agrega lugar histórico. |
@@ -77,9 +75,11 @@ LlanquihueTourApp/
 | | `LectorArchivo` | Lee un archivo de texto y devuelve sus líneas. |
 | `data` | `GestorDatos` | Convierte las líneas de los archivos en objetos; recibe la ruta por parámetro. |
 | `service` | `AgenciaService` | Guarda las colecciones, evita duplicados y ofrece búsquedas y filtros. |
-| `ui` | `Main` | Punto de entrada: carga los datos y muestra el menú. |
+| `ui` | `Main` | Punto de entrada del programa. |
+| | `MenuConsola` | Carga los datos y muestra el menú. |
+| | `PantallaResultados` | Imprime los listados y resultados de búsqueda. |
 
-Todas las clases del modelo tienen atributos privados, constructor, getters, setters y `toString()`, y validan sus datos en los setters.
+Las clases del modelo validan sus datos en los setters usando `Validador`.
 
 **Relaciones:** `Guia` y `Proveedor` heredan de `Persona`; `RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural` heredan de `ServicioTuristico`. Hay composición en `Persona` → `Direccion` y en `Tour` → `Guia`.
 
@@ -91,7 +91,7 @@ Todas las clases del modelo tienen atributos privados, constructor, getters, set
 2. Abrir la carpeta en IntelliJ IDEA (*File → Open*) con JDK 17 o superior.
 3. Verificar que `resources` esté marcada como *Resources Root* (clic derecho → *Mark Directory as*).
 4. Ejecutar `src/ui/Main.java` (▶ *Run 'Main.main()'*).
-5. Usar el menú escribiendo el número de la opción y presionando Enter (la opción 11 muestra la jerarquía de servicios de la Semana 6).
+5. Usar el menú escribiendo el número de la opción y presionando Enter.
 
 ### Desde el .jar
 

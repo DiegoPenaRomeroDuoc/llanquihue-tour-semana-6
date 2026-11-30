@@ -2,7 +2,7 @@ package model;
 
 import util.Validador;
 
-// Superclase de los servicios turísticos: datos comunes a todos los servicios.
+// Datos comunes a todos los servicios turísticos.
 public class ServicioTuristico {
 
     private String nombre;
