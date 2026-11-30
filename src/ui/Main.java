@@ -1,9 +1,11 @@
 package ui;
 
 import data.GestorDatos;
+import data.GestorServicios;
 import model.Guia;
 import model.Persona;
 import model.Proveedor;
+import model.ServicioTuristico;
 import model.Tour;
 import service.AgenciaService;
 
@@ -65,6 +67,9 @@ public class Main {
                     String rutGuia = leerTexto("RUT del guía: ");
                     mostrarTours("Tours a cargo del guía " + rutGuia, agencia.filtrarToursPorGuia(rutGuia));
                     break;
+                case 11:
+                    mostrarServicios(new GestorServicios().crearServiciosDePrueba());
+                    break;
                 case 0:
                     System.out.println("Hasta pronto.");
                     break;
@@ -114,6 +119,8 @@ public class Main {
         System.out.println("  8. Filtrar tours por tipo");
         System.out.println("  9. Filtrar tours por precio máximo");
         System.out.println(" 10. Ver tours de un guía");
+        System.out.println(" SERVICIOS TURÍSTICOS");
+        System.out.println(" 11. Ver tipos de servicios (rutas, paseos, excursiones)");
         System.out.println("  0. Salir");
         System.out.println("========================================");
     }
@@ -199,5 +206,14 @@ public class Main {
             System.out.println("- " + tour);
         }
         System.out.println("Total: " + lista.size() + " tours");
+    }
+
+    private static void mostrarServicios(ServicioTuristico[] servicios) {
+        System.out.println("=== SERVICIOS TURÍSTICOS ===");
+        for (ServicioTuristico servicio : servicios) {
+            System.out.println(servicio);
+            System.out.println();
+        }
+        System.out.println("Total: " + servicios.length + " servicios");
     }
 }
