@@ -1,6 +1,7 @@
 # LlanquihueTourApp
 
-Desarrollo Orientado a Objetos I — Duoc UC · Caso Llanquihue Tour
+Actividad formativa Semana 6 — Desarrollo Orientado a Objetos I (Duoc UC)
+**"Creando jerarquías de clases con herencia simple"** · Caso Llanquihue Tour
 
 ## Descripción
 
@@ -12,19 +13,8 @@ El sistema:
 - Valida la información: los registros con datos incorrectos se informan por consola y se omiten sin detener el programa.
 - Evita registros duplicados por RUT.
 - Permite buscar y filtrar desde un menú por consola: listar personas, guías y proveedores; buscar por RUT o por nombre; filtrar personas por comuna y tours por tipo, precio máximo o guía a cargo.
+- Representa los tipos de servicios turísticos de la agencia (rutas gastronómicas, paseos lacustres y excursiones culturales) con una jerarquía de clases: `ServicioTuristico` guarda el nombre y la duración, y cada tipo agrega su propio dato.
 - Incluye una versión ejecutable en `dist/LlanquihueTourApp.jar`.
-
-## Servicios turísticos (Semana 6)
-
-La agencia ofrece distintos tipos de servicios que comparten un nombre y una duración, pero cada uno tiene un dato propio. Para no repetir código, `ServicioTuristico` guarda lo común y cada tipo de servicio hereda de ella:
-
-| Clase | Dato propio |
-|---|---|
-| `RutaGastronomica` | número de paradas |
-| `PaseoLacustre` | tipo de embarcación |
-| `ExcursionCultural` | lugar histórico |
-
-`GestorServicios` (paquete `data`) crea dos servicios de ejemplo de cada tipo. Para verlos, ejecutar `ui/Main` y elegir la opción **11** del menú.
 
 ## Paquetes y clases
 
@@ -83,7 +73,14 @@ Las clases del modelo validan sus datos en los setters usando `Validador`.
 
 **Relaciones:** `Guia` y `Proveedor` heredan de `Persona`; `RutaGastronomica`, `PaseoLacustre` y `ExcursionCultural` heredan de `ServicioTuristico`. Hay composición en `Persona` → `Direccion` y en `Tour` → `Guia`.
 
-## Cómo ejecutar
+## Cambios respecto a la Semana 5
+
+- Se agregó la clase `ServicioTuristico` (nombre y duración en horas) y sus tres subclases: `RutaGastronomica` (número de paradas), `PaseoLacustre` (tipo de embarcación) y `ExcursionCultural` (lugar histórico).
+- Se agregó `GestorServicios` en el paquete `data`, que crea dos servicios de ejemplo de cada tipo.
+- El menú tiene una nueva opción **11. Ver tipos de servicios**, que muestra esos servicios por consola.
+- El código del menú se movió de `Main` a `MenuConsola`, y la impresión de resultados a `PantallaResultados`. `Main` queda como punto de entrada.
+
+## Cómo ejecutar la clase Main
 
 ### Desde IntelliJ IDEA
 
